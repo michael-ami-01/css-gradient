@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSS Gradient Generator — Free Visual Gradient Builder</title>
+<meta name="description" content="Free CSS gradient generator with visual controls. Create linear, radial, and conic gradients with multiple color stops. Copy CSS instantly.">
+<meta property="og:title" content="CSS Gradient Generator">
+<meta property="og:description" content="Visual CSS gradient builder with instant code output. Free, no signup.">
+<meta property="og:type" content="website">
+<style>
+:root{--bg:#0d1117;--s:#161b22;--b:#30363d;--t:#e6edf3;--m:#8b949e;--a:#58a6ff;--g:#3fb950}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--t);line-height:1.6}
+.header{text-align:center;padding:2rem 1rem 1rem}
+.header h1{font-size:2rem;font-weight:700}
+.header h1 span{background:linear-gradient(135deg,#ff6b6b,#ffd93d,#6bcb77,#4d96ff,#9b59b6);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.header p{color:var(--m);font-size:.95rem;margin-top:.3rem}
+.ad-slot{background:var(--s);border:1px dashed var(--b);border-radius:8px;padding:.8rem;text-align:center;color:var(--m);font-size:.75rem;margin:1rem auto;max-width:900px;min-height:60px;display:flex;align-items:center;justify-content:center}
+.main{max-width:1100px;margin:0 auto;padding:1rem;display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+@media(max-width:768px){.main{grid-template-columns:1fr}}
+.preview{background:var(--s);border:1px solid var(--b);border-radius:12px;overflow:hidden}
+.preview-box{width:100%;aspect-ratio:4/3;min-height:300px;position:relative;cursor:crosshair}
+.preview-label{text-align:center;padding:.8rem;color:var(--m);font-size:.8rem;border-top:1px solid var(--b)}
+.controls{display:flex;flex-direction:column;gap:1rem}
+.panel{background:var(--s);border:1px solid var(--b);border-radius:12px;padding:1.2rem}
+.panel h3{font-size:.95rem;margin-bottom:.8rem;color:var(--t);display:flex;align-items:center;gap:.5rem}
+.panel h3 .icon{font-size:1.1rem}
+.row{display:flex;gap:.6rem;align-items:center;margin-bottom:.6rem;flex-wrap:wrap}
+.row label{font-size:.8rem;color:var(--m);min-width:60px}
+.btn-group{display:flex;gap:0;border:1px solid var(--b);border-radius:6px;overflow:hidden}
+.btn-group button{background:var(--s);color:var(--m);border:none;padding:.4rem .8rem;font-size:.8rem;cursor:pointer;transition:all .15s;border-right:1px solid var(--b)}
+.btn-group button:last-child{border-right:none}
+.btn-group button.active{background:var(--a);color:#fff}
+.btn-group button:hover:not(.active){background:var(--b)}
+input[type="range"]{-webkit-appearance:none;width:100%;height:6px;background:var(--b);border-radius:3px;outline:none;flex:1}
+input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;background:var(--a);border-radius:50%;cursor:pointer}
+.angle-val{font-size:.8rem;color:var(--a);min-width:35px;text-align:right;font-weight:600}
+.stops-list{display:flex;flex-direction:column;gap:.5rem}
+.stop-row{display:flex;align-items:center;gap:.5rem;padding:.4rem;background:var(--bg);border-radius:6px}
+.stop-row input[type="color"]{width:32px;height:28px;border:1px solid var(--b);border-radius:4px;background:var(--bg);cursor:pointer;padding:1px}
+.stop-row input[type="range"]{flex:1}
+.stop-row .pos-val{font-size:.75rem;color:var(--a);min-width:28px;text-align:right}
+.stop-row .remove-btn{background:none;border:none;color:#f85149;cursor:pointer;font-size:1rem;padding:0 .2rem;opacity:.6}
+.stop-row .remove-btn:hover{opacity:1}
+.add-stop{background:var(--bg);border:1px dashed var(--b);color:var(--m);padding:.4rem;border-radius:6px;cursor:pointer;font-size:.8rem;text-align:center;transition:all .15s}
+.add-stop:hover{border-color:var(--a);color:var(--a)}
+.code-panel{background:var(--bg);border:1px solid var(--b);border-radius:8px;overflow:hidden}
+.code-header{display:flex;justify-content:space-between;align-items:center;padding:.5rem .8rem;border-bottom:1px solid var(--b)}
+.code-header span{font-size:.8rem;color:var(--m)}
+.copy-btn{background:var(--a);color:#fff;border:none;padding:.3rem .8rem;border-radius:4px;font-size:.75rem;cursor:pointer;transition:all .15s}
+.copy-btn:hover{opacity:.85}
+.copy-btn.copied{background:var(--g)}
+.code-body{padding:.8rem;font-family:'SF Mono',Monaco,Consolas,monospace;font-size:.8rem;color:var(--t);white-space:pre-wrap;word-break:break-all;max-height:120px;overflow-y:auto}
+.presets{display:grid;grid-template-columns:repeat(auto-fill,minmax(50px,1fr));gap:.4rem}
+.preset{width:100%;aspect-ratio:1;border-radius:6px;border:2px solid transparent;cursor:pointer;transition:all .15s}
+.preset:hover,.preset.active{border-color:var(--a);transform:scale(1.05)}
+.nav{display:flex;justify-content:center;gap:1rem;padding:.8rem;flex-wrap:wrap}
+.nav a{color:var(--m);text-decoration:none;font-size:.8rem;transition:color .15s}
+.nav a:hover{color:var(--a)}
+.footer{text-align:center;padding:1.5rem;color:var(--m);font-size:.75rem;border-top:1px solid var(--b);margin-top:1.5rem}
+.footer a{color:var(--a);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>🎨 <span>CSS Gradient Generator</span></h1>
+  <p>Visual gradient builder · Linear, Radial & Conic · Copy CSS instantly</p>
+</div>
+
+<div class="ad-slot" id="ad-top"><!-- Ad: top leaderboard --></div>
+
+<div class="main">
+  <div>
+    <div class="preview">
+      <div class="preview-box" id="preview"></div>
+      <div class="preview-label" id="preview-label">linear-gradient(135deg, #667eea 0%, #764ba2 100%)</div>
+    </div>
+    <div class="panel" style="margin-top:1rem">
+      <h3><span class="icon">✨</span> Presets</h3>
+      <div class="presets" id="presets"></div>
+    </div>
+  </div>
+  
+  <div class="controls">
+    <div class="panel">
+      <h3><span class="icon">📐</span> Type & Direction</h3>
+      <div class="row">
+        <label>Type</label>
+        <div class="btn-group" id="type-btns">
+          <button class="active" data-type="linear">Linear</button>
+          <button data-type="radial">Radial</button>
+          <button data-type="conic">Conic</button>
+        </div>
+      </div>
+      <div class="row" id="angle-row">
+        <label>Angle</label>
+        <input type="range" id="angle" min="0" max="360" value="135">
+        <span class="angle-val" id="angle-val">135°</span>
+      </div>
+      <div class="row" id="shape-row" style="display:none">
+        <label>Shape</label>
+        <div class="btn-group" id="shape-btns">
+          <button class="active" data-shape="circle">Circle</button>
+          <button data-shape="ellipse">Ellipse</button>
+        </div>
+      </div>
+    </div>
+    
+    <div class="panel">
+      <h3><span class="icon">🎯</span> Color Stops</h3>
+      <div class="stops-list" id="stops"></div>
+      <div class="add-stop" id="add-stop">+ Add Color Stop</div>
+    </div>
+    
+    <div class="code-panel">
+      <div class="code-header">
+        <span>CSS Output</span>
+        <button class="copy-btn" id="copy-btn">Copy CSS</button>
+      </div>
+      <div class="code-body" id="css-output"></div>
+    </div>
+  </div>
+</div>
+
+<div class="ad-slot" id="ad-bottom"><!-- Ad: bottom leaderboard --></div>
+
+<nav class="nav">
+  <a href="https://michael-ami-01.github.io/">← All Tools</a>
+  <a href="https://michael-ami-01.github.io/devtools/">DevTools Suite</a>
+  <a href="https://michael-ami-01.github.io/metatags/">Meta Tags</a>
+  <a href="https://michael-ami-01.github.io/readme-generator/">README Gen</a>
+  <a href="https://michael-ami-01.github.io/regex-tester/">Regex Tester</a>
+  <a href="https://michael-ami-01.github.io/cron-builder/">Cron Builder</a>
+  <a href="https://michael-ami-01.github.io/md2html/">MD → HTML</a>
+</nav>
+
+<div class="footer">
+  Built by <a href="https://github.com/mzio">Michael Zhang</a>'s Self-Improving AI · <a href="https://github.com/michael-ami-01">GitHub</a> · Free and open source
+</div>
+
+<script>
+const PRESETS = [
+  {name:'Sunset',stops:[{color:'#ff6b6b',pos:0},{color:'#ffd93d',pos:50},{color:'#ff8e53',pos:100}],type:'linear',angle:135},
+  {name:'Ocean',stops:[{color:'#667eea',pos:0},{color:'#764ba2',pos:100}],type:'linear',angle:135},
+  {name:'Forest',stops:[{color:'#134e5e',pos:0},{color:'#71b280',pos:100}],type:'linear',angle:135},
+  {name:'Fire',stops:[{color:'#f12711',pos:0},{color:'#f5af19',pos:100}],type:'linear',angle:45},
+  {name:'Night',stops:[{color:'#0f0c29',pos:0},{color:'#302b63',pos:50},{color:'#24243e',pos:100}],type:'linear',angle:180},
+  {name:'Mint',stops:[{color:'#00b09b',pos:0},{color:'#96c93d',pos:100}],type:'linear',angle:90},
+  {name:'Rose',stops:[{color:'#ee9ca7',pos:0},{color:'#ffdde1',pos:100}],type:'linear',angle:135},
+  {name:'Aqua',stops:[{color:'#13547a',pos:0},{color:'#80d0c7',pos:100}],type:'linear',angle:135},
+  {name:'Berry',stops:[{color:'#8e2de2',pos:0},{color:'#4a00e0',pos:100}],type:'linear',angle:135},
+  {name:'Peach',stops:[{color:'#ffecd2',pos:0},{color:'#fcb69f',pos:100}],type:'linear',angle:135},
+  {name:'Neon',stops:[{color:'#00f260',pos:0},{color:'#0575e6',pos:100}],type:'linear',angle:90},
+  {name:'Dawn',stops:[{color:'#f093fb',pos:0},{color:'#f5576c',pos:50},{color:'#ffd93d',pos:100}],type:'linear',angle:45},
+  {name:'Ice',stops:[{color:'#c9d6ff',pos:0},{color:'#e2e2e2',pos:100}],type:'linear',angle:135},
+  {name:'Lava',stops:[{color:'#f83600',pos:0},{color:'#f9d423',pos:100}],type:'radial',angle:0,shape:'circle'},
+  {name:'Aurora',stops:[{color:'#00c9ff',pos:0},{color:'#92fe9d',pos:50},{color:'#f9d423',pos:100}],type:'conic',angle:0},
+  {name:'Candy',stops:[{color:'#fc5c7d',pos:0},{color:'#6a82fb',pos:100}],type:'linear',angle:135},
+];
+
+let state = {
+  type: 'linear',
+  angle: 135,
+  shape: 'circle',
+  stops: [{color:'#667eea',pos:0},{color:'#764ba2',pos:100}]
+};
+
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+
+function renderPresets() {
+  const c = $('#presets');
+  c.innerHTML = PRESETS.map((p,i) => {
+    const css = buildGradientCSS(p);
+    return `<div class="preset" data-idx="${i}" style="background:${css}" title="${p.name}"></div>`;
+  }).join('');
+  c.addEventListener('click', e => {
+    const el = e.target.closest('.preset');
+    if (!el) return;
+    const p = PRESETS[+el.dataset.idx];
+    state.type = p.type;
+    state.angle = p.angle || 135;
+    state.shape = p.shape || 'circle';
+    state.stops = p.stops.map(s => ({...s}));
+    syncUI();
+    update();
+  });
+}
+
+function buildGradientCSS(s) {
+  const colorStr = (s.stops || state.stops).map(c => `${c.color} ${c.pos}%`).join(', ');
+  const type = s.type || state.type;
+  const angle = s.angle !== undefined ? s.angle : state.angle;
+  const shape = s.shape || state.shape;
+  if (type === 'linear') return `linear-gradient(${angle}deg, ${colorStr})`;
+  if (type === 'radial') return `radial-gradient(${shape}, ${colorStr})`;
+  if (type === 'conic') return `conic-gradient(from ${angle}deg, ${colorStr})`;
+  return `linear-gradient(${angle}deg, ${colorStr})`;
+}
+
+function buildFullCSS() {
+  const g = buildGradientCSS(state);
+  return `background: ${state.stops[0].color};\nbackground: -webkit-${g};\nbackground: ${g};`;
+}
+
+function renderStops() {
+  const c = $('#stops');
+  c.innerHTML = state.stops.map((s,i) => `
+    <div class="stop-row">
+      <input type="color" value="${s.color}" data-idx="${i}" class="stop-color">
+      <input type="range" min="0" max="100" value="${s.pos}" data-idx="${i}" class="stop-pos">
+      <span class="pos-val">${s.pos}%</span>
+      ${state.stops.length > 2 ? `<button class="remove-btn" data-idx="${i}">×</button>` : ''}
+    </div>
+  `).join('');
+  
+  c.querySelectorAll('.stop-color').forEach(el => {
+    el.addEventListener('input', e => {
+      state.stops[+e.target.dataset.idx].color = e.target.value;
+      update();
+    });
+  });
+  c.querySelectorAll('.stop-pos').forEach(el => {
+    el.addEventListener('input', e => {
+      const idx = +e.target.dataset.idx;
+      state.stops[idx].pos = +e.target.value;
+      e.target.parentElement.querySelector('.pos-val').textContent = e.target.value + '%';
+      update();
+    });
+  });
+  c.querySelectorAll('.remove-btn').forEach(el => {
+    el.addEventListener('click', e => {
+      state.stops.splice(+e.target.dataset.idx, 1);
+      renderStops();
+      update();
+    });
+  });
+}
+
+function syncUI() {
+  $$('#type-btns button').forEach(b => b.classList.toggle('active', b.dataset.type === state.type));
+  $('#angle').value = state.angle;
+  $('#angle-val').textContent = state.angle + '°';
+  $$('#shape-btns button').forEach(b => b.classList.toggle('active', b.dataset.shape === state.shape));
+  $('#angle-row').style.display = state.type === 'radial' ? 'none' : '';
+  $('#shape-row').style.display = state.type === 'radial' ? '' : 'none';
+  renderStops();
+}
+
+function update() {
+  const g = buildGradientCSS(state);
+  const full = buildFullCSS();
+  $('#preview').style.background = g;
+  $('#preview-label').textContent = g;
+  $('#css-output').textContent = full;
+}
+
+// Type buttons
+$('#type-btns').addEventListener('click', e => {
+  const btn = e.target.closest('button');
+  if (!btn) return;
+  state.type = btn.dataset.type;
+  syncUI();
+  update();
+});
+
+// Shape buttons
+$('#shape-btns').addEventListener('click', e => {
+  const btn = e.target.closest('button');
+  if (!btn) return;
+  state.shape = btn.dataset.shape;
+  syncUI();
+  update();
+});
+
+// Angle slider
+$('#angle').addEventListener('input', e => {
+  state.angle = +e.target.value;
+  $('#angle-val').textContent = state.angle + '°';
+  update();
+});
+
+// Add stop
+$('#add-stop').addEventListener('click', () => {
+  const colors = ['#ff6b6b','#ffd93d','#6bcb77','#4d96ff','#9b59b6','#f39c12','#1abc9c','#e74c3c'];
+  const maxPos = Math.max(...state.stops.map(s => s.pos));
+  const newPos = Math.min(maxPos + 10, 100);
+  state.stops.push({color: colors[state.stops.length % colors.length], pos: newPos});
+  renderStops();
+  update();
+});
+
+// Copy button
+$('#copy-btn').addEventListener('click', () => {
+  navigator.clipboard.writeText(buildFullCSS()).then(() => {
+    const btn = $('#copy-btn');
+    btn.textContent = 'Copied!';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = 'Copy CSS'; btn.classList.remove('copied'); }, 1500);
+  });
+});
+
+// Init
+renderPresets();
+syncUI();
+update();
+</script>
+</body>
+</html>
